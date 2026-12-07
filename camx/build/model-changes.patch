@@ -1,0 +1,24 @@
+diff -ruN src.v7.40-release/Includes/camx.prm src.v7.40/Includes/camx.prm
+--- src.v7.40-release/Includes/camx.prm	2026-08-21 20:28:16.000000000 -0700
++++ src.v7.40/Includes/camx.prm	2026-09-04 09:53:29.458694836 -0700
+@@ -42,7 +42,7 @@
+       integer   MXSMSPC
+ c
+       parameter ( MXCELLS =      400 )
+-      parameter ( MXLAYER =       35 )
++      parameter ( MXLAYER =       36 )
+       parameter ( MXSPEC  =      147 )
+       parameter ( MXREACT =      567 )
+       parameter ( MXGRID  =       10 )
+diff -ruN src.v7.40-release/Includes/camx.prm.v7.40 src.v7.40/Includes/camx.prm.v7.40
+--- src.v7.40-release/Includes/camx.prm.v7.40	2026-08-21 20:28:16.000000000 -0700
++++ src.v7.40/Includes/camx.prm.v7.40	2026-09-04 09:53:29.458694836 -0700
+@@ -42,7 +42,7 @@
+       integer   MXSMSPC
+ c
+       parameter ( MXCELLS =      400 )
+-      parameter ( MXLAYER =       35 )
++      parameter ( MXLAYER =       36 )
+       parameter ( MXSPEC  =      147 )
+       parameter ( MXREACT =      567 )
+       parameter ( MXGRID  =       10 )

@@ -1,0 +1,153 @@
+
+ &CAMx_Control
+
+ Run_Message = 'camxv${CAMx_VERSION}_cb7r3, $TODAY, $RUN',
+
+!--- Model clock control ---
+
+ Time_Zone = 0, ! (0=UTC,5=EST,6=CST,7=MST,8=PST)
+ Restart = .${RESTART}.,
+ Start_Date_Hour = $YYYY,$MM,$DD,0000, ! (YYYY,MM,DD,HHmm)
+ End_Date_Hour = $YYYY,$MM,$DD,2400, ! (YYYY,MM,DD,HHmm)
+
+ Maximum_Timestep = 15., ! minutes
+ Met_Input_Frequency = 60., ! minutes
+ Ems_Input_Frequency = 60., ! minutes
+ Output_Frequency = 60., ! minutes
+
+!--- Map projection parameters ---
+
+ Map_Projection = 'LAMBERT', ! (LAMBERT,POLAR,UTM,LATLON)
+ UTM_Zone = 0,
+ Longitude_Pole = -97., ! deg (west<0,south<0)
+ Latitude_Pole = 40., ! deg (west<0,south<0)
+ True_Latitude1 = 33., ! deg (west<0,south<0)
+ True_Latitude2 = 45., ! deg (west<0,south<0)
+
+!--- Parameters for the master (first) grid ---
+
+ Number_of_Grids = 3,
+ Master_SW_XCoord = -2412., ! km or deg, SW corner of cell(1,1)
+ Master_SW_YCoord = -1620., ! km or deg, SW corner of cell (1,1)
+ Master_Cell_XSize = 12., ! km or deg
+ Master_Cell_YSize = 12., ! km or deg
+ Master_Grid_Columns = 396,
+ Master_Grid_Rows = 246,
+ Number_of_Layers = 35,
+
+!--- Parameters for the 4km grid ---
+
+ Nest_Meshing_Factor(2) = 3,            ! Cell size relative to master grid
+ Nest_Beg_I_Index(2)    = 112,           ! Relative to master grid
+ Nest_End_I_Index(2)    = 168,          ! Relative to master grid
+ Nest_Beg_J_Index(2)    = 109,           ! Relative to master grid
+ Nest_End_J_Index(2)    = 150,          ! Relative to master grid
+
+!---- Parameters for the 1_33km grid  -------
+
+ Nest_Meshing_Factor(3) = 9,            ! Cell size relative to master grid
+ Nest_Beg_I_Index(3)    = 139,           ! Relative to master grid
+ Nest_End_I_Index(3)    = 158,          ! Relative to master grid
+ Nest_Beg_J_Index(3)    = 129,           ! Relative to master grid
+ Nest_End_J_Index(3)    = 148,          ! Relative to master grid
+
+!--- Model options ---
+
+! Set DIAG_CHECK=true in templates/run.env.<run> for initial runs: CAMx verifies
+! all input file paths and configuration options, then stops after the 1st
+! timestep. Set back to false for production runs.
+ Diagnostic_Error_Check = .${DIAG_CHECK}.,
+ Advection_Solver = 'PPM', ! (PPM,BOTT)
+ Vadvection_Solver = 'PPM',
+ Chemistry_Solver = 'EBI', ! (EBI,IEH,LSODE)
+ PiG_Submodel = 'None', ! (None,GREASD,IRON)
+ Probing_Tool = 'None', ! (None,SA,DDM,PA,RTRAC)
+ Chemistry = .true., ! (FALSE -- Inert )
+ Drydep_Model = 'ZHANG03', ! (NONE,WESELY89,ZHANG03)
+ Bidi_NH3_Drydep = .false.,
+ Wet_Deposition = .true.,
+ ACM2_Diffusion = .true.,
+ Subgrid_Convection = .false.,
+ Surface_Model = .false.,
+ Inline_Ix_Emissions = 'TRUE',
+ Strat_Ozone_Profile = .false.,
+ Super_Stepping = .true.,
+ Gridded_Emissions = .true.,
+ Point_Emissions = .true.,
+ Ignore_Emission_Dates = .true.,
+ Flexi_Nest = .false.,
+
+!--- Output specifications ---
+
+ Root_Output_Name = '$ROOT_OUTPUT_NAME',
+ Average_Output_3D = .false.,
+ NetCDF_Format_Output = .true.,
+ NetCDF_Use_Compression = .false.,
+ Output_3D_Grid(1) = .false., ! Set Average_Output_3D = .false.
+ Output_3D_Grid(2) = .false., ! Set Average_Output_3D = .false.
+ Output_Species_Names = 'ALL',
+
+ !--- Input files ---
+
+ Chemistry_Parameters = '$CHEM/CAMx7.40.chemparam.CB7r3',
+ Photolysis_Rates = '$RATE/tuv.do_CB7r3.CAQE_TEMPO.12km.${TODAY}',
+ Ozone_Column = '$OZCOL/o3map.CAQE_TEMPO.12km.$TODAY.txt',
+ Initial_Conditions = '$ICFILE',
+ Boundary_Conditions = '$ICBC/bc.CAQE_TEMPO.12km.cb7r1.$TODAY.nc',
+ Top_Concentrations = ' ',
+
+ Surface_Grid(1) = '$MET_12km/camx.lu.CAQE_TEMPO.12km.$TODAY.nc',
+ Met3D_Grid(1) = '$MET_12km/camx.3d.CAQE_TEMPO.12km.$TODAY.nc',
+ Met2D_Grid(1) = '$MET_12km/camx.2d.CAQE_TEMPO.12km.$TODAY.nc',
+ Vdiff_Grid(1) = '$MET_12km/camx.kv.CAQE_TEMPO.12km.$TODAY.nc.YSU',
+
+ Surface_Grid(2) = '$MET_4km/camx.lu.CAQE_TEMPO.4km.$TODAY.nc',
+ Met3D_Grid(2) = '$MET_4km/camx.3d.CAQE_TEMPO.4km.$TODAY.nc',
+ Met2D_Grid(2) = '$MET_4km/camx.2d.CAQE_TEMPO.4km.$TODAY.nc',
+ Vdiff_Grid(2) = '$MET_4km/camx.kv.CAQE_TEMPO.4km.$TODAY.nc.YSU',
+
+ Surface_Grid(3) = '$MET_1km/camx.lu.CAQE_TEMPO.1km.$TODAY.nc',
+ Met3D_Grid(3) = '$MET_1km/camx.3d.CAQE_TEMPO.1km.$TODAY.nc',
+ Met2D_Grid(3) = '$MET_1km/camx.2d.CAQE_TEMPO.1km.$TODAY.nc',
+ Vdiff_Grid(3) = '$MET_1km/camx.kv.CAQE_TEMPO.1km.$TODAY.nc.YSU',
+
+ ! Restart file names track Root_Output_Name (TODAY -> YESTERDAY, +.inst/.finst).
+ Master_Grid_Restart  = '$MASTER_GRID_RESTART',
+ Nested_Grid_Restart  = '$NESTED_GRID_RESTART',
+
+ Point_Sources(1) = '$PTSRCE_DIR/camx_point_cmv_c1c2_12_${TODAY}_12US1.2022v1.cb7r1_cf3.nc',
+ Point_Sources(2) = '$PTSRCE_DIR/camx_point_cmv_c3_12_${TODAY}_12US1.2022v1.cb7r1_cf3.nc',
+ Point_Sources(3) = '$PTSRCE_DIR/camx_point_pt_oilgas_other_${TODAY}_12km.2022v1.cb7r1_cf3.nc',
+ Point_Sources(4) = '$PTSRCE_DIR/camx_point_pt_oilgas_NAA_${TODAY}_4km.2022v1.cb7r1_cf3.nc',
+ Point_Sources(5) = '$PTSRCE_DIR/camx_point_ptegu.${TODAY}.12km.2022v2.cb7r1_cf3.nc',
+ Point_Sources(6) = '$PTSRCE_DIR/camx_point_ptnonipm_${TODAY}_12km.2022v1.cb7r1_cf3.nc',
+ Point_Sources(7) = '$PTSRCE_DIR/camx_point_canmex_point_${TODAY}_12US1.2022v1.cb7r1_cf3.nc',
+
+ !---- 12km area emissions ----
+ Emiss_Grid(1,1)  = '$EMIS_DIR/camx_area_beis4.${TODAY}.CAQE_TEMPO_12km.nc',
+ Emiss_Grid(1,2)  = '$EMIS_DIR/camx_area_aircraft.${TODAY}.12km.nc',
+ Emiss_Grid(1,3)  = '$EMIS_DIR/camx_area_merged_nobeis_norwc_${TODAY}_12US2.2022v1.cb7r1_cf3.nc',
+ Emiss_Grid(1,4)  = '$EMIS_DIR/camx_area_rwc_${TODAY}_12US2.2022v1.cb7r1_cf3.nc',
+ Emiss_Grid(1,5)  = '$EMIS_DIR/seasalt.2022${DDD}.12US2.35.wrf_GONG.oceanic_v5.1.camx.nc',
+ Emiss_Grid(1,6) =  '$EMIS_DIR/lnox.3demiss.CAQE_TEMPO.${TODAY}.12km.nc',
+ Emiss_Grid(1,7) =  '$EMIS_DIR/emiss.RAVE2.0_fires.CB7r1_SOAP3.temporal_RAVE_LANDCOVER.vertical_SOFIEV.${TODAY}.EPA12US2.nc',
+
+!---- 4km area emissions -----
+ Emiss_Grid(2,1) = '$EMIS_DIR/camx_area_beis4.${TODAY}.CAQE_TEMPO_4km.nc',
+ Emiss_Grid(2,2) = '$EMIS_DIR/camx_area_aircraft.${TODAY}.4km.nc',
+ Emiss_Grid(2,3) = '$EMIS_DIR/camx_area_anthro_merged_wo_fertilizer.${TODAY}.4km.nc',
+ Emiss_Grid(2,4) = '$EMIS_DIR/lnox.3demiss.CAQE_TEMPO.${TODAY}.4km.nc',
+ Emiss_Grid(2,5) = '$EMIS_DIR/emiss.RAVE2.0_fires.CB7r1_SOAP3.temporal_RAVE_LANDCOVER.vertical_SOFIEV.${TODAY}.CAQE4km.nc',
+
+!---- 1km area emissions ---
+ Emiss_Grid(3,1)  = '$EMIS_DIR/camx_area_beis4.${TODAY}.CAQE_TEMPO_1km.nc',
+ Emiss_Grid(3,2)  = '$EMIS_DIR/camx_area_aircraft.${TODAY}.1km.nc',
+ Emiss_Grid(3,3)  = '$EMIS_DIR/camx_area_airports.${TODAY}.1km.2022v1.nc',
+ Emiss_Grid(3,4)  = '$EMIS_DIR/camx_area_nonroad.${TODAY}.1km.2022v1.nc',
+ Emiss_Grid(3,5)  = '$EMIS_DIR/camx_area_np_oilgas.${TODAY}.1km.2022v1.nc',
+ Emiss_Grid(3,6)  = '$EMIS_DIR/camx_area_onroad.${TODAY}.1km.2022v1.nc',
+ Emiss_Grid(3,7)  = '$EMIS_DIR/camx_area_other.${TODAY}.1km.2022v1.nc',
+ Emiss_Grid(3,8) = '$EMIS_DIR/lnox.3demiss.CAQE_TEMPO.${TODAY}.1km.nc',
+ Emiss_Grid(3,9) = '$EMIS_DIR/emiss.RAVE2.0_fires.CB7r1_SOAP3.temporal_RAVE_LANDCOVER.vertical_SOFIEV.${TODAY}.CAQE1km.nc',
+
+ /

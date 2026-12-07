@@ -1,0 +1,6 @@
+WRFCAMx 12US2 timing information
+--------------------------------
+pd-ssd + WRF GCS Fuse: 228 seconds
+pd-ssd + WRF local files: 156 seconds
+pd-balanced + WRF local files: 163 seconds
+pd-balanced + GCS Fuse: 203 seconds

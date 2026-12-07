@@ -1,0 +1,7 @@
+# WRF links directory
+wrf_links/
+# WRFCAMx outputs
+output*/
+# WRFCAMx run config and log files
+inps/
+msg/
